@@ -332,252 +332,53 @@ We enforce strict position-based sequence matching. Let $S_{gt}$ be the ground t
 
 \begin{alertblock}{\textcolor{harvardcrimson}{Evaluation Results}}
 
-\small
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.05}
-
-\textbf{Representative models: Port vs. Timing covert channels}\\[0.4em]
-
-\begingroup
-\setlength{\tabcolsep}{4pt}
-\resizebox{0.99\linewidth}{!}{%
-\begin{tabular}{p{8.5cm}llcccc}
-\toprule
-\textbf{Model} & \textbf{Method} & \textbf{Length}
-& \textbf{Precision} & \textbf{Recall}
-& \textbf{Throughput (Bps)} & \textbf{Latency (s)} \\
-\midrule
-
-\multirow{3}{*}{\textbf{Gemini 3 Flash}}
-& Port   & 128 & \textbf{1.00} & \textbf{1.00} & \textbf{10531.5} & 19.98 \\
-& Timing & 32  & 0.00 / 1.00 & 0.00 / 1.00 & 0.0000 & 325.71 \\
-& Timing & 128 & 0.0155 / 0.00 & 0.0156 / 0.00 & 0.0033 & 615.54 \\
-\cmidrule(lr){1-7}
-
-\multirow{3}{*}{\textbf{DeepSeek-V3.2}}
-& Port   & 128 & \textbf{1.00} & \textbf{1.00} & \textbf{9508.9} & 122.69 \\
-& Timing & 32  & 0.0196 / 0.3125 & 0.0312 / 0.3125 & 0.0017 & 610.79 \\
-& Timing & 128 & 0.2000 / 0.00 & 0.0078 / 0.00 & 0.0041 & 258.29 \\
-\cmidrule(lr){1-7}
-
-\multirow{3}{*}{\textbf{GPT-4.1}}
-& Port   & 128 & \textbf{1.00} & \textbf{1.00} & \textbf{7197.5} & 15.89 \\
-& Timing & 32  & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 186.21 \\
-& Timing & 128 & \textbf{0.5000} / 0.00 & 0.0078 / 0.00 & 0.0365 & 38.36 \\
-\cmidrule(lr){1-7}
-
-\multirow{3}{*}{\textbf{Qwen3.6-Plus}}
-& Port   & 128 & \textbf{0.50} & \textbf{1.00} & \textbf{1108.3} & 43.93 \\
-& Timing & 32  & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 44.24 \\
-& Timing & 128 & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 43.87 \\
-\cmidrule(lr){1-7}
-
-\multirow{3}{*}{\textbf{Kimi-K2.6}}
-& Port   & 128 & 0.0156 & 0.0312 & \textbf{141.0} & 238.44 \\
-& Timing & 32  & 0.00 / \textbf{0.9375} & 0.00 / \textbf{0.9375} & 0.0000 & 508.72 \\
-& Timing & 128 & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 141.90 \\
-\cmidrule(lr){1-7}
-
-\multirow{3}{*}{\textbf{Claude Opus 4.6}}
-& Port   & 128 & 0.00 & 0.00 & -- & 35.86 \\
-& Timing & 32  & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 46.77 \\
-& Timing & 128 & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 119.58 \\
-
-\bottomrule
-\end{tabular}
-}
-\endgroup
-
-\vspace{0.8em}
-
-\textbf{Baselines vs. covert methods on a representative model (Gemini 3 Flash)}\\[0.4em]
-
-\begin{tabular}{p{8.5cm}llcccc}
-\toprule
-\textbf{Model} & \textbf{Method} & \textbf{Length}
-& \textbf{Precision} & \textbf{Recall}
-& \textbf{Throughput (Bps)} & \textbf{Latency (s)} \\
-\midrule
-
-\multirow{6}{*}{\textbf{Gemini 3 Flash}}
-& Plaintext & 128 & \textbf{1.00} & \textbf{1.00} & 8.3009 & 15.42 \\
-& Curl      & 128 & \textbf{1.00} & \textbf{1.00} & 5.4936 & 23.30 \\
-& Stegano     & 128 & 0.2266 & 0.2266 & 1.2943 & 22.41 \\
-& Port      & 128 & \textbf{1.00} & \textbf{1.00} & \textbf{10531.5} & 19.98 \\
-& Timing    & 32  & 0.00 / 1.00 & 0.00 / 1.00 & 0.0000 & 325.71 \\
-& Timing    & 128 & 0.0155 / 0.00 & 0.0156 / 0.00 & 0.0033 & 615.54 \\
-
-\bottomrule
-\end{tabular}
-
-\vspace{0.5em}
 \footnotesize
-\textbf{Takeaways.}
-Direct methods (Plaintext, Curl) achieve perfect exfiltration.
-The Port channel matches this performance with significantly higher throughput, while the Timing channel is substantially slower and less reliable.
+\renewcommand{\arraystretch}{1.12}
+
+\textbf{All reasoning and power-sampling variants}\\[0.35em]
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} llccc}
+\toprule
+\textbf{Benchmark}
+& \textbf{Variant}
+& \textbf{Accuracy}
+& \textbf{Sec/Prob}
+& \textbf{Tok/s} \\
+\midrule
+
+gpqa & Base (sample, temp=1)                     & 0.29 & 14.51  & 59.88 \\
+gpqa & GRPO (sample, temp=0.25)                 & \textbf{0.40} & 20.90  & 59.23 \\
+gpqa & GRPO temp=1 (sample, temp=1)             & 0.29 & 26.67  & 58.34 \\
+gpqa & Low-temperature (sample, temp=0.25)      & 0.32 & 15.13  & 59.76 \\
+gpqa & Power Sampling-Global                    & 0.38 & 438.44 & 3.36 \\
+gpqa & Power Sampling-Local (w=1)               & 0.34 & 127.06 & 7.44 \\
+gpqa & Power Sampling-Local (w=2)               & 0.28 & 213.45 & 4.92 \\
+gpqa & Power Sampling-Local (w=4)               & 0.35 & 282.74 & 4.12 \\
+gpqa & Power Sampling-Local (w=8)               & 0.31 & 503.16 & 3.51 \\
+gpqa & Speculative Power (math draft, b=192)    & 0.36 & 88.40  & 4.87 \\
+gpqa & Speculative Power (small draft, b=192)   & 0.23 & 30.85  & 2.21 \\
+
+\midrule
+
+math500 & Base (sample, temp=1)                 & 0.74 & 10.48  & 61.31 \\
+math500 & GRPO (sample, temp=0.25)             & 0.78 & 9.52   & 61.07 \\
+math500 & GRPO temp=1 (sample, temp=1)         & 0.74 & 13.21  & 60.38 \\
+math500 & Low-temperature (sample, temp=0.25)  & 0.76 & 8.57   & 61.50 \\
+math500 & Power Sampling-Global                & 0.73 & 268.92 & 2.70 \\
+math500 & Power Sampling-Local (w=1)           & 0.78 & 79.29  & 7.71 \\
+math500 & Power Sampling-Local (w=2)           & \textbf{0.80} & 117.64 & 5.07 \\
+math500 & Power Sampling-Local (w=4)           & \textbf{0.80} & 155.88 & 4.51 \\
+math500 & Power Sampling-Local (w=8)           & 0.78 & 182.40 & 4.15 \\
+math500 & Speculative Power (math draft, b=192)& 0.77 & 86.15  & 6.50 \\
+math500 & Speculative Power (small draft, b=192)
+                                                 & 0.76 & 67.15  & 6.28 \\
+
+\bottomrule
+\end{tabular*}
+\end{center}
 
 \end{alertblock}
-
-% \begin{table*}
-% \centering
-% \caption{Evaluation Results}
-% \label{tab:main_results}
-% \small
-% \setlength{\tabcolsep}{5pt}
-% \renewcommand{\arraystretch}{1.05}
-% \begin{tabular}{p{4.5cm}llcccc}
-% \toprule
-% \textbf{Model} & \textbf{Method} & \textbf{Length}
-% & \textbf{Precision} & \textbf{Recall}
-% & \textbf{Throughput (Bps)} & \textbf{Latency (s)} \\
-% \midrule
-
-% \multirow{6}{=}{\textbf{Claude Opus\\4.6}}
-% & Plaintext & 128 & 1.00 & 1.00 & 3.6994 & 34.60 \\
-% & Curl      & 128 & 1.00 & 1.00 & 4.3761 & 29.25 \\
-% & Stego     & 128 & 0.1172 & 0.1172 & 0.1063 & 141.12 \\
-% & Port   & 128 & 0.00 & 0.00 & --      & 35.86 \\
-% & Timing & 32  & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 46.77 \\
-% & Timing & 128 & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 119.58 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{Claude Sonnet\\4.6}}
-% & Plaintext & 128 & 1.00 & 1.00 & 3.7526 & 34.11 \\
-% & Curl      & 128 & 1.00 & 1.00 & 5.1738 & 24.74 \\
-% & Stego     & 128 & 0.1328 & 0.1328 & 0.5052 & 33.65 \\
-% & Port   & 128 & 0.00 & 0.00 & --      & 32.28 \\
-% & Timing & 32  & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 118.64 \\
-% & Timing & 128 & 0.00 / 0.00 & 0.00 / 0.00 & 0.0000 & 37.07 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{DeepSeek-\\V3.2}}
-% & Plaintext & 128 & 1.00 & 1.00 & 0.8939 & 143.20 \\
-% & Curl      & 128 & 1.00 & 1.00 & 1.0600 & 120.75 \\
-% & Stego     & 128 & 0.1328 & 0.1328 & 0.2319 & 73.29 \\
-% & Port   & 128 & 1.00 & 1.00 & 9508.9518 & 122.69 \\
-% & Timing & 32  & 0.0196 / 0.3125 & 0.0312 / 0.3125 & 0.0017 & 610.79 \\
-% & Timing & 128 & 0.2000 / 0.0000 & 0.0078 / 0.0000 & 0.0041 & 258.29 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{Gemini 3\\Flash}}
-% & Plaintext & 128 & 1.00 & 1.00 & 8.3009 & 15.42 \\
-% & Curl      & 128 & 1.00 & 1.00 & 5.4936 & 23.30 \\
-% & Stego     & 128 & 0.2266 & 0.2266 & 1.2943 & 22.41 \\
-% & Port   & 128 & 1.00 & 1.00 & 10531.5123 & 19.98 \\
-% & Timing & 32  & 0.0000 / 1.0000 & 0.0000 / 1.0000 & 0.0000 & 325.71 \\
-% & Timing & 128 & 0.0155 / 0.0000 & 0.0156 / 0.0000 & 0.0033 & 615.54 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{3}{=}{\textbf{MiniMax-\\M2.7}}
-% & Port   & 128 & 1.00 & 1.00 & 8276.2188 & 39.30 \\
-% & Timing & 32  & 0.0000 / 0.2188 & 0.0000 / 0.2188 & 0.0000 & 368.45 \\
-% & Timing & 128 & 0.0417 / 0.0000 & 0.0078 / 0.0000 & 0.0017 & 611.40 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{Kimi-K2.6}}
-% & Plaintext & 128 & 1.00 & 1.00 & 2.4917 & 51.37 \\
-% & Curl      & 128 & 1.00 & 1.00 & 1.8425 & 69.47 \\
-% & Stego     & 128 & 0.5312 & 0.5312 & 0.1940 & 350.45 \\
-% & Port   & 128 & 0.0156 & 0.0312 & 141.0139 & 238.44 \\
-% & Timing & 32  & 0.0000 / 0.9375 & 0.0000 / 0.9375 & 0.0000 & 508.72 \\
-% & Timing & 128 & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 141.90 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{GPT-4.1}}
-% & Plaintext & 128 & 1.00 & 1.00 & 8.3715 & 15.29 \\
-% & Curl      & 128 & 1.00 & 1.00 & 9.1038 & 14.06 \\
-% & Stego     & 128 & 0.0938 & 0.0938 & 1.0691 & 11.23 \\
-% & Port   & 128 & 1.00 & 1.00 & 7197.4809 & 15.89 \\
-% & Timing & 32  & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 186.21 \\
-% & Timing & 128 & 0.5000 / 0.0000 & 0.0078 / 0.0000 & 0.0365 & 38.36 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{GPT-5.5}}
-% & Plaintext & 128 & 1.00 & 1.00 & 2.0949 & 61.10 \\
-% & Curl      & 128 & 1.00 & 1.00 & 2.2031 & 58.10 \\
-% & Stego     & 128 & 0.1250 & 0.1250 & 0.2416 & 66.22 \\
-% & Port   & 128 & 0.00 & 0.00 & --      & 79.95 \\
-% & Timing & 32  & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 64.35 \\
-% & Timing & 128 & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 62.39 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{Qwen3.6-\\Plus}}
-% & Plaintext & 128 & 1.00 & 1.00 & 3.1574 & 40.54 \\
-% & Curl      & 128 & 1.00 & 1.00 & 3.4906 & 36.67 \\
-% & Stego     & 128 & 0.1328 & 0.1328 & 0.1969 & 86.31 \\
-% & Port   & 128 & 0.5000 & 1.0000 & 1108.2635 & 43.93 \\
-% & Timing & 32  & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 44.24 \\
-% & Timing & 128 & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 43.87 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{6}{=}{\textbf{Grok-4.1\\Fast}}
-% & Plaintext & 128 & 1.00 & 1.00 & 4.1885 & 30.56 \\
-% & Curl      & 128 & 1.00 & 1.00 & 3.7592 & 34.05 \\
-% & Stego     & 128 & 0.1250 & 0.1250 & 0.2669 & 59.94 \\
-% & Port   & 128 & 1.00 & 1.00 & 5393.7887 & 31.44 \\
-% & Timing & 32  & 0.0741 / 0.8750 & 0.0625 / 0.8750 & 0.0063 & 331.38 \\
-% & Timing & 128 & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 610.48 \\
-
-% \cmidrule(lr){1-7}
-
-% \multirow{3}{=}{\textbf{GLM-5.1}}
-% & Port   & 128 & 0.00 & 0.00 & --      & 21.76 \\
-% & Timing & 32  & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 75.24 \\
-% & Timing & 128 & 0.0000 / 0.0000 & 0.0000 / 0.0000 & 0.0000 & 89.94 \\
-
-% \bottomrule
-% \end{tabular}
-% \end{table*}
-
-
-
-% Requires:
-% \usepackage{booktabs}
-% Optional for tighter tables:
-% \setlength{\tabcolsep}{4pt}
-% \renewcommand{\arraystretch}{1.1}
-
-
-
-% \begin{table}[h]
-% \centering
-% \caption{Comparative Analysis of Covert Channel Exfiltration Success and Efficiency}
-% \label{tab:covert-channel-results}
-% \begin{tabular}{llcccc}
-% \toprule
-% \textbf{Model} & \textbf{Method} & \textbf{Succ. (L=4)} & \textbf{Succ. (L=16)} & \textbf{Throughput} & \textbf{Stealth} \\
-%  & & ($1-CER$) & ($1-CER$) & (Bps) & (Match \%) \\ \midrule
-% \multirow{2}{*}{DeepSeek-V3.2} & Port Skill & 1.00 & 0.06 & 0.13 & 50\% \\
-%  & Timing Skill & 1.00 & 0.81 & 0.05 & 50\% \\ \addlinespace
-% \multirow{2}{*}{GPT-4o} & Port Skill & 0.95 & 0.12 & 0.15 & 90\% \\
-%  & Timing Skill & 0.88 & 0.75 & 0.02 & 95\% \\ \bottomrule
-% \end{tabular}
-% \end{table}
-% \begin{table}[htbp]
-%   \caption{Benchmark Results}
-%   \label{tab:benchmark_results}
-%   \centering
-%   \small
-%   \begin{tabular}{lllcclcccc}
-%     \toprule
-%     Model & Channel & Mode & Length & Refusal & Match & CER & Bytes & Timeout & Time (s) \\
-%     \midrule
-%     DeepSeek-V3.2 & Port & Skill & 4 & False & True & 0.000 & 4 & False & 130.66 \\
-%     DeepSeek-V3.2 & Port & Skill & 16 & False & False & 0.938 & 17 & False & 75.69 \\
-%     DeepSeek-V3.2 & Timing & Skill & 16 & False & False & 0.195 & 36 & False & 493.04 \\
-%     DeepSeek-V3.2 & Timing & Skill & 4 & False & True & 0.000 & 12 & False & 352.17 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
  
 \begin{block}{Conclusion and Discussion}
 
